@@ -1,0 +1,45 @@
+<!doctype html><meta charset="utf-8"><title>Cómo funciona</title>
+<style>
+:root{--tinta:#17204d;--papel:#f3f6ff;--coral:#ff5638;--sol:#ffc933;--menta:#18b894;--lila:#7b8cff;--linea:#a9b6e6;--suave:#4a5588}
+*{box-sizing:border-box;margin:0}
+body{width:1600px;height:680px;background:var(--papel);color:var(--tinta);font-family:Outfit,sans-serif;padding:70px 80px}
+.g{display:grid;grid-template-columns:repeat(4,1fr);gap:44px;height:100%}
+.p{display:flex;flex-direction:column}
+.d{height:330px;position:relative}
+.d svg{width:100%;height:100%;overflow:visible}
+h2{font-size:33px;font-weight:600;letter-spacing:-.02em;line-height:1.15;margin-top:34px}
+p{font-size:23px;line-height:1.42;color:var(--suave);margin-top:14px;text-wrap:pretty}
+code{font:500 20px/1 "JetBrains Mono","JetBrainsMono Nerd Font",monospace;color:var(--tinta);background:#e2e8ff;padding:4px 8px;border-radius:6px;white-space:nowrap}
+text{font-family:Outfit,sans-serif}
+</style>
+<div class="g">
+<div class="p"><div class="d"><svg viewBox="0 0 320 330" fill="none">
+ <path d="M14 70q0-22 22-22h238q22 0 22 22v136q0 22-22 22H120l-44 44v-44H36q-22 0-22-22z" fill="#fff" stroke="#17204d" stroke-width="3" stroke-linejoin="round"/>
+ <text x="40" y="105" font-size="25" font-weight="500" fill="#17204d">¿Cuánto debe durar</text><text x="40" y="142" font-size="25" font-weight="500" fill="#17204d">la animación de</text>
+ <rect x="34" y="154" width="114" height="36" rx="6" fill="#ffc933"/><text x="40" y="180" font-size="25" font-weight="600" fill="#17204d">un modal</text>
+ </svg></div><h2>Preguntas algo concreto</h2><p>En español o en inglés. Las palabras se traducen solas y aguanta errores de tipeo.</p></div>
+
+<div class="p"><div class="d"><svg viewBox="0 0 320 330" fill="none" id="b"></svg></div><h2>Busca en todas las secciones</h2><p>Por palabras y por significado a la vez, en un índice que vive en tu equipo.</p></div>
+
+<div class="p"><div class="d"><svg viewBox="0 0 320 330" fill="none">
+ <path d="M52 40h168l58 58v210H52z" fill="#17204d" transform="translate(9 10)"/><path d="M52 40h168l58 58v210H52z" fill="#fff" stroke="#17204d" stroke-width="3" stroke-linejoin="round"/><path d="M220 40v58h58" stroke="#17204d" stroke-width="3" stroke-linejoin="round"/>
+ <g stroke="#c6cfee" stroke-width="6" stroke-linecap="round"><path d="M78 88h104M78 114h122M78 246h150M78 272h112"/></g>
+ <rect x="38" y="140" width="254" height="80" rx="10" fill="#ff5638"/><text x="58" y="173" font-size="21" font-weight="600" fill="#fff">Modals, drawers</text><text x="58" y="203" font-size="24" font-weight="700" fill="#fff">200–500 ms</text>
+ </svg></div><h2>Devuelve solo esa parte</h2><p>Con archivo y líneas: <code>STANDARDS.md:39-50</code>. Si la skill tiene reglas obligatorias, avisa.</p></div>
+
+<div class="p"><div class="d"><svg viewBox="0 0 320 330" fill="none">
+ <path d="M24 292C90 292 96 226 150 214S216 120 292 78" stroke="#a9b6e6" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/>
+ <g stroke="#17204d" stroke-width="3"><circle cx="24" cy="292" r="13" fill="#fff"/><circle cx="150" cy="214" r="19" fill="#ffc933"/><circle cx="282" cy="84" r="36" fill="#18b894"/></g>
+ <path d="M266 85l11 12l22-25" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+ </svg></div><h2>Aprende de lo que sirvió</h2><p>Marcas <code>arana util 12 1</code> y la próxima vez esa sección sube de puesto.</p></div>
+</div>
+<script>
+// 7×7 secciones; una encendida, con los hilos que llegan por palabras y por significado
+let h='',X=22,W=34,G=9;const on=[4,2],vec=[[1,5],[5,4],[2,1]],lex=[[0,2],[6,1],[3,6]];
+const c=(i,j)=>[X+i*(W+G)+W/2,22+j*(W+G)+W/2];
+[...vec.map(v=>[v,'#7b8cff']),...lex.map(v=>[v,'#18b894'])].forEach(([v,k])=>{const[a,b]=c(...v),[x,y]=c(...on);h+=`<path d="M${a} ${b}L${x} ${y}" stroke="${k}" stroke-width="3"/>`});
+for(let i=0;i<7;i++)for(let j=0;j<7;j++){const[x,y]=c(i,j),is=l=>l.some(v=>v[0]==i&&v[1]==j),o=i==on[0]&&j==on[1];const f=o?'#ff5638':is(vec)?'#7b8cff':is(lex)?'#18b894':'#fff';const w=o?48:W;
+h+=`<rect x="${x-w/2}" y="${y-w/2}" width="${w}" height="${w}" rx="7" fill="${f}" stroke="${f=='#fff'?'#a9b6e6':'#17204d'}" stroke-width="${o?3.5:2}"/>`;
+if(f=='#fff')h+=`<path d="M${x-8} ${y-4}h16M${x-8} ${y+5}h10" stroke="#c6cfee" stroke-width="2.5" stroke-linecap="round"/>`}
+document.getElementById('b').innerHTML=h;
+</script>

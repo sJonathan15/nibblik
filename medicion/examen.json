@@ -1,0 +1,446 @@
+[
+ {
+  "consulta": "¿Cómo hago para chatear con el modelo pasándole varias preguntas juntas?",
+  "fuente": "cli-anything-ollama",
+  "titulo": "cli-anything-ollama › Examples › Chat",
+  "agente": "model chat multiple questions batch prompt"
+ },
+ {
+  "consulta": "¿Cómo demuestro con pruebas reales que mi cambio funciona?",
+  "fuente": "pr",
+  "titulo": "Sections › Evidence",
+  "agente": "verify change real tests evidence proof"
+ },
+ {
+  "consulta": "¿Cómo formateo los colores, números y fórmulas en un modelo financiero?",
+  "fuente": "xlsx",
+  "titulo": "XLSX creation, editing, and analysis › Financial models",
+  "agente": "financial model format colors numbers formulas"
+ },
+ {
+  "consulta": "¿Qué archivos puedo encoger y cuáles ni tocar bajo ninguna circunstancia?",
+  "fuente": "caveman:caveman-compress",
+  "titulo": "Caveman Compress › Boundaries",
+  "agente": "files safe shrink compress never touch"
+ },
+ {
+  "consulta": "¿Cómo descargo las variables de entorno de mi proyecto en Vercel?",
+  "fuente": "vercel:env-vars",
+  "titulo": "Vercel Environment Variables › vercel env CLI › Pull Environment Variables",
+  "agente": "vercel pull download project environment variables"
+ },
+ {
+  "consulta": "¿Cómo puedo agregar o borrar diapositivas de una presentación usando comandos?",
+  "fuente": "cli-anything-libreoffice",
+  "titulo": "cli-anything-libreoffice › Command Groups › Impress",
+  "agente": "CLI command add delete presentation slides"
+ },
+ {
+  "consulta": "¿Qué errores debo evitar al hacer pruebas de seguridad en Okta?",
+  "fuente": "claude-bughunter:okta-attack",
+  "titulo": "Anti-patterns",
+  "agente": "okta security testing common mistakes avoid"
+ },
+ {
+  "consulta": "¿Cómo ejecuto todos los pasos seguidos para revisar un archivo?",
+  "fuente": "egm:egm-review",
+  "titulo": "Review, Validation & Automated Remediation › Subflows › Subflow: Uninterrupted Full Flow",
+  "agente": "run full file review pipeline steps"
+ },
+ {
+  "consulta": "¿Cómo me salteo la seguridad al subir un archivo malicioso?",
+  "fuente": "claude-bughunter:hunt-file-upload",
+  "titulo": "9. FILE UPLOAD › File Upload Bypass Techniques (10 techniques)",
+  "agente": "file upload security bypass validation malicious"
+ },
+ {
+  "consulta": "¿Cómo sé si mi producto ya encontró su mercado ideal?",
+  "fuente": "startup-strategy",
+  "titulo": "Startup Strategy Skill › Product-Market Fit › The Supergraphic / Sean Ellis Test",
+  "agente": "product market fit indicators measure criteria"
+ },
+ {
+  "consulta": "¿Cómo combinar vulnerabilidades de Next.js para lograr un impacto mayor?",
+  "fuente": "claude-bughunter:hunt-nextjs",
+  "titulo": "HUNT-NEXTJS — Next.js / SSR Framework Vulnerabilities › Chain Table",
+  "agente": "nextjs chain vulnerabilities combine higher impact"
+ },
+ {
+  "consulta": "¿Cómo sé si mi hallazgo de seguridad en CI/CD es falso positivo?",
+  "fuente": "claude-bughunter:hunt-cicd",
+  "titulo": "HUNT-CICD — CI/CD Pipeline Security › Validation Discipline (per finding, before you report) › Common false positives to retract",
+  "agente": "CI/CD security finding false positive verify"
+ },
+ {
+  "consulta": "¿Qué hago si el usuario no me dice qué archivos revisar?",
+  "fuente": "web-design-guidelines",
+  "titulo": "Web Interface Guidelines › Usage",
+  "agente": "no files specified review default fallback"
+ },
+ {
+  "consulta": "¿Cómo compruebo si una API está protegida antes de hackearla?",
+  "fuente": "claude-bughunter:hunt-spa-api",
+  "titulo": "The play (5 steps) › 3. Establish a CONTROL — find an endpoint that IS gated",
+  "agente": "check API authentication protection before testing"
+ },
+ {
+  "consulta": "¿Qué hago si un agente falla, falta un archivo o hay errores?",
+  "fuente": "team-release",
+  "titulo": "Team Release › Error Recovery Protocol",
+  "agente": "handle agent failure missing file errors"
+ },
+ {
+  "consulta": "¿Cómo puedo buscar, agregar, borrar y ver los detalles de mis libros?",
+  "fuente": "cli-anything-calibre",
+  "titulo": "cli-anything-calibre › Command Groups › Books",
+  "agente": "books search add delete view details"
+ },
+ {
+  "consulta": "¿Cómo puedo cambiar la partitura de tono usando la terminal?",
+  "fuente": "cli-anything-musescore",
+  "titulo": "MuseScore CLI Skill › Commands › Transposition",
+  "agente": "transpose sheet music key CLI terminal"
+ },
+ {
+  "consulta": "¿Qué comandos tengo disponibles para controlar ventanas, pestañas y sesiones?",
+  "fuente": "cli-anything-iterm2-ctl",
+  "titulo": "cli-anything-iterm2 › Command Groups",
+  "agente": "commands manage windows tabs sessions CLI"
+ },
+ {
+  "consulta": "¿Cómo instalo y configuro nodos y validadores de Ethereum desde cero?",
+  "fuente": "cli-anything-eth2-quickstart",
+  "titulo": "cli-anything-eth2-quickstart › When To Use",
+  "agente": "install configure ethereum node validator setup"
+ },
+ {
+  "consulta": "¿Cómo puedo explotar vulnerabilidades de Ivanti o Pulse Secure?",
+  "fuente": "claude-bughunter:enterprise-vpn-attack",
+  "titulo": "CVE matrix — pre-auth or auth-bypass (2018-2026) › Pulse Secure / Ivanti Connect Secure / Policy Secure",
+  "agente": "ivanti pulse secure vulnerability exploitation testing"
+ },
+ {
+  "consulta": "¿Cuándo falla la prueba automática del navegador y qué pasa si no corre?",
+  "fuente": "archify",
+  "titulo": "Delivery contract › Automated browser evidence",
+  "agente": "automated browser test failure skipped handling"
+ },
+ {
+  "consulta": "¿Cómo comparo paso a paso el comportamiento real entre las dos apps?",
+  "fuente": "replica-diff",
+  "titulo": "replica-diff › Step 3: behaviour diff",
+  "agente": "compare runtime behavior step by step apps"
+ },
+ {
+  "consulta": "¿Qué es exactamente este framework para crear agentes de inteligencia artificial?",
+  "fuente": "vercel:build-agents",
+  "titulo": "Build Agents › What eve is",
+  "agente": "AI agent framework overview architecture introduction"
+ },
+ {
+  "consulta": "¿Cómo decido qué historias probar a mano y cuáles llevan pruebas automáticas?",
+  "fuente": "team-qa",
+  "titulo": "Team QA › Pipeline › Phase 2: QA Strategy (qa-lead)",
+  "agente": "manual vs automated testing decision criteria stories"
+ },
+ {
+  "consulta": "¿Cómo mando un audio grabado por curl para obtener el texto ya puntuado?",
+  "fuente": "speech-to-text",
+  "titulo": "Deepgram Speech-to-Text › First request: Nova on a prerecorded file",
+  "agente": "prerecorded audio curl transcribe smart format punctuation"
+ },
+ {
+  "consulta": "¿Qué reviso antes de borrar una flag vieja para no romper producción?",
+  "fuente": "vercel:vercel-flags",
+  "titulo": "Clean up a flag › Gather evidence",
+  "agente": "remove stale feature flag production cleanup checklist"
+ },
+ {
+  "consulta": "¿Cuántas semanas y con qué intensidad organizo un plan de entrenamiento por etapas?",
+  "fuente": "fitness-planning",
+  "titulo": "Fitness Planning › Program Design Principles › Periodization",
+  "agente": "periodized training plan weeks phases intensity progression"
+ },
+ {
+  "consulta": "¿Cómo filtro las reglas de lanzamiento según el nivel de certificación?",
+  "fuente": "launch-checklist",
+  "titulo": "Launch Checklist",
+  "agente": "filter release rules by certification level"
+ },
+ {
+  "consulta": "¿Qué sistema de colas me conviene según si necesito orden y persistencia?",
+  "fuente": "message-queues",
+  "titulo": "Message Queues › Queue Types",
+  "agente": "message queue comparison ordering durability persistence"
+ },
+ {
+  "consulta": "¿Cómo armo una ilustración con capas, filtro y exportación desde la terminal?",
+  "fuente": "cli-anything-krita",
+  "titulo": "cli-anything-krita › Example Workflow",
+  "agente": "CLI vector illustration layers filter export"
+ },
+ {
+  "consulta": "¿Cómo paso un componente con asChild a render sin errores en atributos data-?",
+  "fuente": "migrate-radix-to-base",
+  "titulo": "Radix -> Base UI migration mapping › Slot -> useRender: WORKED EXAMPLE (avoid the mergeProps pitfall)",
+  "agente": "migrate asChild to render prop data attributes"
+ },
+ {
+  "consulta": "¿Qué diferencia hay entre un incidente grave y uno menor para responder?",
+  "fuente": "sre-practices",
+  "titulo": "SRE Practices › Incident Response › Severity Levels",
+  "agente": "incident severity levels major minor response criteria"
+ },
+ {
+  "consulta": "¿Cómo pruebo si una consola H2 expuesta deja ejecutar comandos en el servidor?",
+  "fuente": "claude-bughunter:hunt-springboot",
+  "titulo": "HUNT-SPRINGBOOT — Spring Boot Specific Vulnerabilities › Phase 4 — H2 Console RCE",
+  "agente": "H2 console exposed remote code execution test"
+ },
+ {
+  "consulta": "¿Cómo leo archivos con errores XML si están bloqueadas las conexiones salientes?",
+  "fuente": "claude-bughunter:hunt-xxe",
+  "titulo": "Step-by-Step Hunting Methodology",
+  "agente": "error based XXE file read blocked egress"
+ },
+ {
+  "consulta": "¿Qué campos lleva el archivo YAML para crear una automatización reutilizable?",
+  "fuente": "cli-anything-macrocli",
+  "titulo": "MacroCLI CLI › Writing Macros",
+  "agente": "reusable automation YAML schema required fields"
+ },
+ {
+  "consulta": "¿Qué hace distinto un experto al buscar y reportar fallos de seguridad?",
+  "fuente": "claude-bughunter:bb-methodology",
+  "titulo": "Bug Bounty Methodology: Workflow + Mindset › PART 1: MINDSET (How to Think) › Amateur vs Pro: 7-Phase Comparison",
+  "agente": "expert security vulnerability research reporting methodology"
+ },
+ {
+  "consulta": "¿Cómo limito una búsqueda de trazas a un solo proyecto o equipo?",
+  "fuente": "vercel:vercel-tracing",
+  "titulo": "Span search reference › Select the team and project",
+  "agente": "filter trace search by project team scope"
+ },
+ {
+  "consulta": "¿Qué conviene revisar en el código antes de redactar las tareas de trabajo?",
+  "fuente": "to-tickets",
+  "titulo": "To Tickets › Process › 2. Explore the codebase (optional)",
+  "agente": "codebase review checklist before writing tasks"
+ },
+ {
+  "consulta": "¿Para qué sirve cada categoría del catálogo de servicios externos?",
+  "fuente": "vercel:marketplace",
+  "titulo": "Vercel Marketplace › Category map — what each covers",
+  "agente": "external services catalog categories reference overview"
+ },
+ {
+  "consulta": "¿Cómo listo e instalo complementos directamente desde un repositorio en GitHub?",
+  "fuente": "skill-installer",
+  "titulo": "Skill Installer › Scripts",
+  "agente": "list install plugins from GitHub repository"
+ },
+ {
+  "consulta": "¿Cómo decido dónde guardar cada tipo de dato en mi interfaz web?",
+  "fuente": "state-management",
+  "titulo": "State Management › State Categories",
+  "agente": "frontend state management data storage decision guide"
+ },
+ {
+  "consulta": "¿Qué pasos sigo para armar un buen concepto visual de pantallas móviles?",
+  "fuente": "imagegen-frontend-mobile",
+  "titulo": "CORE DIRECTIVE: PREMIUM MOBILE APP IMAGE DIRECTION › 36. RESPONSE BEHAVIOR",
+  "agente": "mobile UI visual concept design workflow steps"
+ },
+ {
+  "consulta": "¿Qué colores y formas de botones usan más los sitios web mejor hechos?",
+  "fuente": "design-taste-frontend",
+  "titulo": "The study › 7. Colour and shape",
+  "agente": "button colors shapes design patterns best sites"
+ },
+ {
+  "consulta": "¿Qué complementos me sirven para leer y publicar en X con aprobación previa?",
+  "fuente": "x-twitter-automation",
+  "titulo": "X/Twitter Automation",
+  "agente": "X Twitter plugins read post approval workflow"
+ },
+ {
+  "consulta": "¿Por qué mi servicio devuelve 404 o no recibe tráfico tras desplegarlo?",
+  "fuente": "vercel:vercel-services",
+  "titulo": "Vercel Services › Troubleshoot",
+  "agente": "deployment troubleshooting 404 no traffic routing"
+ },
+ {
+  "consulta": "¿Cómo dejo que otros cambien los colores de mi componente con Shadow DOM?",
+  "fuente": "modern-web-guidance:modern-web-guidance",
+  "titulo": "Styling Web Components › Inherited properties and custom properties cross the boundary",
+  "agente": "Shadow DOM theming CSS custom properties parts"
+ },
+ {
+  "consulta": "¿Cómo saco un informe automático de una empresa pasando solo su dominio?",
+  "fuente": "cli-anything-intelwatch",
+  "titulo": "cli-anything-intelwatch › For AI Agents",
+  "agente": "automated company report API by domain"
+ },
+ {
+  "consulta": "¿Cómo compruebo si un SharePoint ya tiene el parche del fallo CVE-2019-0604?",
+  "fuente": "claude-bughunter:hunt-sharepoint",
+  "titulo": "Real Impact Examples › Scenario C — CVE-2019-0604 patch verification via Picker.aspx",
+  "agente": "SharePoint patch verification check CVE-2019-0604"
+ },
+ {
+  "consulta": "¿Qué comandos sirven para deshacer cambios, limpiar respaldos o editar modelos por lotes?",
+  "fuente": "cli-anything-live2d",
+  "titulo": "cli-anything-live2d › Commands (42 total) › Workflow (7)",
+  "agente": "CLI commands undo clean backups batch edit"
+ },
+ {
+  "consulta": "¿En qué casos debo dejar de responder corto y escribir frases completas?",
+  "fuente": "caveman:caveman",
+  "titulo": "caveman › When to break the rules",
+  "agente": "communication style concise versus full sentences guidelines"
+ },
+ {
+  "consulta": "¿Qué paquetes y hardware necesito instalar antes de transcribir audio en el navegador?",
+  "fuente": "remotion-captions",
+  "titulo": "Transcribing audio › Prerequisites",
+  "agente": "browser audio transcription packages hardware prerequisites install"
+ },
+ {
+  "consulta": "¿A quién le asigno los arreglos de rendimiento cuando el analista no programa?",
+  "fuente": "team-polish",
+  "titulo": "Team Polish › Pipeline › Phase 2: Optimization",
+  "agente": "assign performance fixes non coding analyst handoff"
+ },
+ {
+  "consulta": "¿Qué archivo reviso primero para encontrar los valores oficiales de balance del juego?",
+  "fuente": "balance-check",
+  "titulo": "Balance Check › Phase 3: Read Design Document",
+  "agente": "game balance official values source config file"
+ },
+ {
+  "consulta": "¿Qué reglas sigo para que un juego de iconos no se vea inconsistente?",
+  "fuente": "oil-icon",
+  "titulo": "oil-icon › Key rules (see `reference/design-rules.md`)",
+  "agente": "icon set visual consistency design rules grid"
+ },
+ {
+  "consulta": "¿Qué métricas vigilo para saber si un agente está fallando o en bucle?",
+  "fuente": "agent-health-monitoring",
+  "titulo": "Agent Health Monitoring & Alerting › Core Concepts › Agent Vital Signs",
+  "agente": "AI agent monitoring metrics failure loop detection"
+ },
+ {
+  "consulta": "¿Qué permisos dejo bloqueados o con aprobación al conectar mi cuenta de inversión?",
+  "fuente": "trader-broker",
+  "titulo": "trader-broker › Setup A: Alpaca (official MCP server, Claude Desktop)",
+  "agente": "brokerage account integration permissions read only approval"
+ },
+ {
+  "consulta": "¿Qué errores debo evitar al armar presentaciones o React sin paso de compilación?",
+  "fuente": "huashu-design",
+  "titulo": "花叔Design · Huashu-Design › 技术红线（必读 references/react-setup.md）",
+  "agente": "common pitfalls no build React HTML presentations"
+ },
+ {
+  "consulta": "¿Qué comandos uso en la terminal para gestionar incidencias y etiquetas en GitLab?",
+  "fuente": "setup-matt-pocock-skills",
+  "titulo": "Issue tracker: GitLab › Conventions",
+  "agente": "GitLab CLI commands manage issues labels"
+ },
+ {
+  "consulta": "¿Cómo se aprovecha un subdominio abandonado permitido en la CSP para inyectar scripts?",
+  "fuente": "claude-bughunter:hunt-subdomain",
+  "titulo": "Chains & Compositions (Senior Hunting) › Chain 3 — Takeover + CSP `script-src` Includes the Taken-Over Host → Persistent Stored XSS on Main App",
+  "agente": "CSP bypass abandoned subdomain takeover script injection"
+ },
+ {
+  "consulta": "¿Qué cuidados debo tener al automatizar la edición de imágenes desde consola?",
+  "fuente": "cli-anything-gimp",
+  "titulo": "cli-anything-gimp › For AI Agents",
+  "agente": "automated CLI image editing best practices caveats"
+ },
+ {
+  "consulta": "¿Cómo configuro la API de transcripciones de YouTube sin que me dé 403?",
+  "fuente": "youtube-research-automation",
+  "titulo": "YouTube Research Automation › Setup",
+  "agente": "YouTube transcript API configuration fix 403 error"
+ },
+ {
+  "consulta": "¿Qué tres filtros debe pasar un hallazgo de seguridad antes de reportarlo?",
+  "fuente": "claude-bughunter:hunt-misc",
+  "titulo": "Gate 0 Validation",
+  "agente": "security finding triage validation criteria before reporting"
+ },
+ {
+  "consulta": "¿Qué detalles decorativos quito al simplificar un dibujo a un trazo limpio?",
+  "fuente": "hairline-create",
+  "titulo": "From a drawing the person already has",
+  "agente": "simplify illustration remove decorative details clean line"
+ },
+ {
+  "consulta": "¿Dónde corren los paneles de herramientas de desarrollador en una extensión de Chrome?",
+  "fuente": "modern-web-guidance:chrome-extensions",
+  "titulo": "DevTools Panels › Important Notes",
+  "agente": "Chrome extension DevTools panel execution context"
+ },
+ {
+  "consulta": "¿Cómo voy a estructurar, grabar y narrar el video de la animación?",
+  "fuente": "blender-film",
+  "titulo": "Spidey video — plan (draft, 2026-10-24) › 5. The video (built in the fake MacBook desktop editor, approved desk-motion style)",
+  "agente": "animation video structure recording narration workflow"
+ },
+ {
+  "consulta": "¿Qué categorías de amenazas existen y cómo mitigar cada una al modelar seguridad?",
+  "fuente": "security-audit",
+  "titulo": "Security Audit Skill › Threat Modeling › STRIDE Methodology",
+  "agente": "STRIDE threat modeling categories mitigation strategies"
+ },
+ {
+  "consulta": "¿Qué hago si me faltan los archivos de entrada para armar una auditoría?",
+  "fuente": "content-audit",
+  "titulo": "Content Audit › Insufficient input — check this before producing any report",
+  "agente": "audit missing input files fallback procedure"
+ },
+ {
+  "consulta": "¿Qué campos de las trazas me dicen qué microfrontend atendió una petición?",
+  "fuente": "vercel:microfrontends",
+  "titulo": "Testing & Troubleshooting Reference › Observability & Tracing › Session tracing",
+  "agente": "trace fields attributes identify microfrontend handling request"
+ },
+ {
+  "consulta": "¿Cómo explico en la documentación por qué elegimos una arquitectura basada en eventos?",
+  "fuente": "documentation-generation",
+  "titulo": "Send \"Hello\" to your bot on Telegram › Explanation (Understanding-Oriented)",
+  "agente": "ADR document event driven architecture decision rationale"
+ },
+ {
+  "consulta": "¿Cómo armo una encuesta corta para filtrar buenos participantes y evitar bots?",
+  "fuente": "user-research",
+  "titulo": "User Research › Recruitment › Screening",
+  "agente": "short screener survey filter participants bot prevention"
+ },
+ {
+  "consulta": "¿Dónde busco la documentación de raspado web según mi lenguaje?",
+  "fuente": "firecrawl-build-scrape",
+  "titulo": "Firecrawl Build Scrape › Docs (Source of Truth)",
+  "agente": "web scraping SDK documentation by programming language"
+ },
+ {
+  "consulta": "¿Cómo pruebo si un servidor valida mal el origen en sus cabeceras CORS?",
+  "fuente": "claude-bughunter:hunt-cors",
+  "titulo": "HUNT-CORS — Cross-Origin Resource Sharing Misconfiguration › Step-by-Step Hunting Methodology › Phase 3 — Subdomain / trusted-origin regex bypass",
+  "agente": "CORS origin header misconfiguration validation testing"
+ },
+ {
+  "consulta": "¿Dónde veo ejemplos y esquemas del SDK de integración según mi lenguaje?",
+  "fuente": "firecrawl-build-onboarding",
+  "titulo": "Firecrawl Build Onboarding › Docs (Source of Truth)",
+  "agente": "integration SDK examples schemas by language"
+ },
+ {
+  "consulta": "¿Qué formato JSON envío para buscar sitios, secciones o componentes de referencia?",
+  "fuente": "awwwards-design-md",
+  "titulo": "v2 routing — 1.x tool names → `AWWWARDS_MCP_PROFILE=v2` › Exact v2 request examples › `search_references` (7 branches)",
+  "agente": "JSON search request schema sites sections components"
+ }
+]

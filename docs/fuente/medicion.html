@@ -1,0 +1,26 @@
+<!doctype html><meta charset="utf-8"><title>Medición</title>
+<style>
+:root{--t:#17204d;--s:#4a5588}
+*{box-sizing:border-box;margin:0}
+body{width:1600px;height:680px;background:#f3f6ff;color:var(--t);font-family:Outfit,sans-serif;padding:64px 80px;display:grid;grid-template-columns:560px 1fr;gap:100px}
+h2{font-size:32px;font-weight:600;letter-spacing:-.015em}
+small{display:block;font-size:21px;color:var(--s);margin-top:8px;line-height:1.4}
+.c{display:flex;align-items:flex-end;gap:44px;height:350px;margin-top:40px;border-bottom:3px solid var(--t)}
+.c div{width:190px;position:relative}.c b{position:absolute;left:0;top:-50px;font-size:38px;font-weight:700;white-space:nowrap}
+.x{display:flex;gap:44px;font-size:22px;margin-top:14px}.x span{width:190px;line-height:1.3}
+.f{margin-top:36px}.f p{font-size:24px;font-weight:500;display:flex;justify-content:space-between}.f p b{font-weight:700;font-size:28px}
+.b{height:34px;background:#dbe3ff;border-radius:6px;margin-top:10px;display:flex;gap:3px;overflow:hidden}
+.b i{background:#ff5638;display:block}.b i+i{background:#ffb3a3}
+</style>
+<section><h2 id="a"></h2><small id="a2"></small><div class="c"><div style="height:290px;background:#a9b6e6"><b>8.260</b></div><div style="height:17px;background:#ff5638"><b>493</b></div></div><div class="x"><span id="x1"></span><span id="x2"></span></div></section>
+<section><h2 id="t"></h2><small id="t2"></small><div id="g"></div></section>
+<script>
+const en=location.hash=='#en';
+const T=en?{a:'Tokens per answer',a2:'Average of 74 questions',x1:'loading those skills whole',x2:'with araña',t:'Does it find what was asked?',t2:'74 questions written by another model from random sections of 696 skills',
+f:['The agent knows which skill: exact section','Searching all of them: the text answers the question','Searching all of them: exact section'],p:' + 16 partly',n:[8260,493]}
+:{a:'Tokens por respuesta',a2:'Promedio de 74 preguntas',x1:'cargando esas skills enteras',x2:'con araña',t:'¿Encuentra lo que se pidió?',t2:'74 preguntas escritas por otro modelo a partir de secciones al azar de 696 skills',
+f:['El agente sabe qué skill mirar: sección exacta','Busca en todas: el texto responde la pregunta','Busca en todas: sección exacta'],p:' + 16 en parte'};
+for(const k of['a','a2','x1','x2','t','t2'])document.getElementById(k).textContent=T[k];
+if(en)document.querySelector('.c b').textContent='8,260';
+document.getElementById('g').innerHTML=[[61],[40,16],[34]].map((v,i)=>`<div class="f"><p><span>${T.f[i]}</span><b>${v[0]}/74<span style="font-size:22px;font-weight:500;color:#4a5588">${v[1]?T.p:''}</span></b></p><div class="b">${v.map(x=>`<i style="width:${x/.74}%"></i>`).join('')}</div></div>`).join('');
+</script>

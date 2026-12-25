@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "arana-skills"
+dynamic = ["version"]
+description = "Encuentra la sección exacta dentro de tus skills y notas, sin leerlas enteras. Find the exact section inside your agent skills."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Jack-Jonathan" }]
+keywords = ["claude-code", "codex", "agent-skills", "skills", "markdown", "search", "tokens", "spanish"]
+
+[project.optional-dependencies]
+significado = ["fastembed>=0.4"]
+documentos = ["markitdown[pdf,docx,pptx,xlsx]"]
+
+[project.scripts]
+arana = "arana_skills.cli:main"
+
+[project.urls]
+Repositorio = "https://github.com/sJonathan15/arana-skills"
+
+[tool.setuptools]
+packages = ["arana_skills"]
+
+[tool.setuptools.dynamic]
+version = { attr = "arana_skills.__version__" }

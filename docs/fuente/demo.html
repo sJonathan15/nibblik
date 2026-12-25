@@ -1,0 +1,21 @@
+<!doctype html><meta charset="utf-8"><title>Demo</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{width:1200px;height:720px;background:#dfe6ff;padding:40px;font:500 20px/1.5 "JetBrains Mono","JetBrainsMono Nerd Font",monospace;color:#17204d}
+.v{background:#fff;border:3px solid #17204d;border-radius:16px;height:100%;overflow:hidden;box-shadow:10px 11px 0 #17204d}
+.b{height:46px;border-bottom:3px solid #17204d;display:flex;align-items:center;gap:10px;padding:0 20px}
+.b i{width:15px;height:15px;border-radius:50%;border:2.5px solid #17204d}
+pre{font:inherit;padding:22px 28px;white-space:pre-wrap}
+.p{color:#0b8a6c;font-weight:700}.h{color:#d63a1f;font-weight:700}.r{color:#5b67a0}.w{background:#ffc933;border-radius:4px}.f{color:#4a5588}
+.c{display:inline-block;width:11px;height:24px;background:#17204d;vertical-align:-5px}
+</style>
+<div class="v"><div class="b"><i style="background:#ff5638"></i><i style="background:#ffc933"></i><i style="background:#18b894"></i></div><pre id="o"></pre></div>
+<script>
+// Salida real de «arana partes», con la ruta de la carpeta personal acortada a ~
+const A='arana partes "modal animation duration" -n 1',B='arana util 3 1';
+const R=['<span class="h">### 1. better-motion · Motion › Duration follows size</span>','<span class="r">~/.claude/skills/better-motion/SKILL.md:32-43</span>','## Duration follows size','','Small elements move fast and large ones take longer:','','| Element | Enter |','| --- | --- |','| Tooltips and other small elements | `150ms` |','| Dropdowns and menus | `250ms` |','<span class="w">| Modals, drawers and panels | `350ms`–`450ms` |</span>','','<span class="f">— 29397 secciones · 67 ms · ~84 tokens en vez de ~3653 · ¿sirvió? arana util 3</span>'];
+const q=n=>Math.max(0,n),f=+new URLSearchParams(location.search).get('f')||0;
+const a=Math.min(A.length,f*2),fin=Math.ceil(A.length/2);let h='<span class="p">$</span> '+A.slice(0,a);
+if(f<=fin+3)h+='<span class="c"></span>';else{h+='\n'+R.join('\n');const g=f-fin-22;if(g>0){const b=Math.min(B.length,g*2);h+='\n\n<span class="p">$</span> '+B.slice(0,b);h+=g>B.length/2+3?'\nAnotado.':'<span class="c"></span>'}}
+document.getElementById('o').innerHTML=h;
+</script>
