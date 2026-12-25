@@ -88,4 +88,7 @@ Spanish questions; meaning search shows no clear gain in English. You can rerun 
 
 ## License
 
-[MIT](LICENSE) · made in Ecuador by [Jack-Jonathan](https://github.com/sJonathan15).
+Code under the [MIT](LICENSE) license · made in Ecuador by [Jack-Jonathan](https://github.com/sJonathan15), a MIRAI project.
+
+The hamster illustration (`docs/portada*.jpg` and `docs/fuente/hamster-qwen.jpg`) was generated with Qwen-Image-2.1 and is not covered
+by that license: non-commercial use only. The MIRAI name and logo are not included either.

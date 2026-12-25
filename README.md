@@ -105,4 +105,7 @@ Tus búsquedas y votos se guardan solo en `~/.local/share/nibblik/nibblik.db` (c
 
 ## Licencia
 
-[MIT](LICENSE) · hecho en Ecuador por [Jack-Jonathan](https://github.com/sJonathan15), un proyecto de MIRAI.
+Código bajo licencia [MIT](LICENSE) · hecho en Ecuador por [Jack-Jonathan](https://github.com/sJonathan15), un proyecto de MIRAI.
+
+La ilustración del hámster (`docs/portada*.jpg` y `docs/fuente/hamster-qwen.jpg`) se generó con Qwen-Image-2.1 y queda fuera de esa
+licencia: solo para uso no comercial. El nombre y el logo de MIRAI tampoco están incluidos.
