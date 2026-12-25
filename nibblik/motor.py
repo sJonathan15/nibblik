@@ -5,6 +5,7 @@ import unicodedata
 from .palabras import ES_EN, VACIAS
 
 PARTE_MAX = 1600     # caracteres por trozo: una sección más larga se corta al acabar una línea
+COMANDO = "nibblik"      # lo que se sugiere escribir; otro programa que use este motor pone el suyo
 SALIDA_MAX = 3200    # caracteres de texto por respuesta (≈800 tokens)
 
 OBLIGA = r"critical|mandatory|must|never|always|required|non-negotiable|warning|safety|prerequisites?|" \
@@ -99,5 +100,5 @@ def pintar(res, numero=None):
     if res["entero"] // 4 > dado:
         pie += f" en vez de ~{res['entero'] // 4}"
     if numero and res["partes"]:
-        pie += f" · ¿sirvió? arana util {numero} <n>  |  arana no {numero}"
+        pie += f" · ¿sirvió? {COMANDO} util {numero} <n>  |  {COMANDO} no {numero}"
     return "\n".join(out + [pie])

@@ -11,10 +11,10 @@ from pathlib import Path
 from unittest import mock
 
 TMP = Path(tempfile.mkdtemp())
-os.environ["ARANA_DATOS"] = str(TMP / "datos")            # nunca tocar los datos reales de quien prueba
+os.environ["NIBBLIK_DATOS"] = str(TMP / "datos")            # nunca tocar los datos reales de quien prueba
 
-from arana_skills import cli, fuentes, motor, traducir, uso, vectores   # noqa: E402
-from arana_skills.indice import Indice                    # noqa: E402
+from nibblik import cli, fuentes, motor, traducir, uso, vectores   # noqa: E402
+from nibblik.indice import Indice                    # noqa: E402
 
 DATOS = Path(__file__).parent / "datos"
 vectores.cargar = lambda: None                            # las pruebas no bajan el modelo
@@ -151,7 +151,7 @@ class Traducir(Caso):
     def test_solo_llama_al_modelo_si_hace_falta(self):
         with mock.patch("urllib.request.urlopen", return_value=BytesIO(b'{"response": " cook rice\\nextra"}')) as pide:
             self.assertEqual(traducir.al_ingles("cook rice time", "m"), "")          # ya está en inglés
-            with mock.patch.dict(os.environ, {"ARANA_TRADUCTOR": ""}):
+            with mock.patch.dict(os.environ, {"NIBBLIK_TRADUCTOR": ""}):
                 self.assertEqual(traducir.al_ingles("¿cómo cocino arroz?"), "")      # sin modelo elegido
             pide.assert_not_called()
             self.assertEqual(traducir.al_ingles("¿cómo cocino arroz?", "m"), "cook rice")
@@ -186,9 +186,13 @@ class Comando(unittest.TestCase):
     def test_notas_y_votos(self):
         s = self.correr("partes", "cambiar", "cartucho", "--en", str(DATOS / "notas"))
         self.assertIn("manual-impresora.md:3-5", s)
-        n = s.split("arana util ")[1].split()[0]
+        n = s.split("nibblik util ")[1].split()[0]
         self.assertEqual(self.correr("util", n, "1").strip(), "Anotado.")
         self.assertIn("cartucho", self.correr("aprendido"))
+
+    def test_sin_decir_partes(self):
+        for a in (["cambiar cartucho", "--en", str(DATOS / "notas")], ["--en", str(DATOS / "notas"), "--", "cambiar cartucho"]):
+            self.assertIn("manual-impresora.md:3-5", self.correr(*a))
 
     def test_skill_desconocida(self):
         with self.assertRaises(SystemExit):

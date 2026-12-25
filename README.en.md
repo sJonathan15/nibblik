@@ -1,46 +1,46 @@
-![araña finds the exact section inside hundreds of skills, without reading them whole](docs/portada-en.jpg)
+![nibblik finds the exact section inside hundreds of skills, without reading them whole](docs/portada-en.jpg)
 
 <p align="center"><a href="README.md">Español</a> · <b>English</b></p>
 
 Claude Code, Codex and other agents load a **whole** skill even when they only need one table from it. With hundreds of skills
-installed, that burns thousands of tokens and buries the part that matters. `arana` ("spider" in Spanish) searches inside all of
+installed, that burns thousands of tokens and buries the part that matters. `nibblik` (from *nibble*, a small bite) searches inside all of
 them and returns the section that answers, with file and line numbers.
 
-![Demo: arana partes "modal animation duration" returns an 84-token table](docs/demo.gif)
+![Demo: nibblik "modal animation duration" returns an 84-token table](docs/demo.gif)
 
 ## How it works
 
 - **Everything stays on your machine.** The index is one SQLite file. No server, no account, no API.
 - **It keeps itself up to date.** Each search rereads only the files that changed.
 - **It flags mandatory rules.** If the skill has a "Critical rules" section or an "IMPORTANT" line elsewhere, it points to it.
-- **It learns.** `arana util` (useful) and `arana no` (not useful) change the order of similar searches later.
+- **It learns.** `nibblik util` (useful) and `nibblik no` (not useful) change the order of similar searches later.
 - **Spanish or English queries.** English keywords work better, because most skills are written in English.
 
 ## Install
 
 ```bash
-pipx install git+https://github.com/sJonathan15/arana-skills
+pipx install git+https://github.com/sJonathan15/nibblik
 ```
 
 To search by meaning too (recommended for Spanish questions; the model is about 220 MB and runs on the CPU):
 
 ```bash
-pipx install "arana-skills[significado] @ git+https://github.com/sJonathan15/arana-skills"
-arana indexar    # once; with hundreds of skills it can take several minutes
+pipx install "nibblik[significado] @ git+https://github.com/sJonathan15/nibblik"
+nibblik indexar    # once; with hundreds of skills it can take several minutes
 ```
 
 If you ask in Spanish and have [Ollama](https://ollama.com), a local model can translate the question before searching:
 
 ```bash
 ollama pull qwen3:4b-instruct
-export ARANA_TRADUCTOR=qwen3:4b-instruct    # without it, or with Ollama off, search works as usual
+export NIBBLIK_TRADUCTOR=qwen3:4b-instruct    # without it, or with Ollama off, search works as usual
 ```
 
 To let your agent use it on its own, copy the bundled skill:
 
 ```bash
-git clone https://github.com/sJonathan15/arana-skills
-cp -r arana-skills/habilidad/buscar-en-skills ~/.claude/skills/     # Codex: ~/.codex/skills/
+git clone https://github.com/sJonathan15/nibblik
+cp -r nibblik/habilidad/nibblik ~/.claude/skills/     # Codex: ~/.codex/skills/
 ```
 
 ## Use
@@ -49,13 +49,13 @@ Commands and output are in Spanish.
 
 | Command | What it does |
 | --- | --- |
-| `arana partes "modal animation duration"` | searches all your skills |
-| `arana partes "tracked changes" -s docx` | searches only inside one skill, or several separated by commas |
-| `arana partes "replace the cartridge" --en ~/manuals` | searches your notes and documents |
-| `arana util 12 1` | section 1 of search 12 was useful |
-| `arana no 12` | search 12 did not help |
-| `arana aprendido` | lists what has helped the most |
-| `arana sin-uso` | lists skills Claude Code has not loaded in 45 days |
+| `nibblik "modal animation duration"` | searches all your skills |
+| `nibblik "tracked changes" -s docx` | searches only inside one skill, or several separated by commas |
+| `nibblik "replace the cartridge" --en ~/manuals` | searches your notes and documents |
+| `nibblik util 12 1` | section 1 of search 12 was useful |
+| `nibblik no 12` | search 12 did not help |
+| `nibblik aprendido` | lists what has helped the most |
+| `nibblik sin-uso` | lists skills Claude Code has not loaded in 45 days |
 
 It reads skills from `~/.claude/skills`, the project's `.claude/skills`, Claude Code plugins and `~/.codex/skills`. Notes can be
 Markdown or text; with the `documentos` extra, also PDF, Word, PowerPoint and Excel.

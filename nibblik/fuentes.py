@@ -8,8 +8,8 @@ import subprocess
 from pathlib import Path
 
 HOME = Path.home()
-DATOS = Path(os.environ.get("ARANA_DATOS") or
-             Path(os.environ.get("XDG_DATA_HOME") or HOME / ".local/share") / "arana-skills")
+DATOS = Path(os.environ.get("NIBBLIK_DATOS") or
+             Path(os.environ.get("XDG_DATA_HOME") or HOME / ".local/share") / "nibblik")
 NO_LEER = re.compile(r"^(readme|license|changelog|contributing|code_of_conduct|security|third_party|agents|claude)", re.I)
 NO_ENTRAR = {"node_modules", "tests", "test", "evals", "venv", "__pycache__", "dist", "build"}
 TEXTO = {".md", ".markdown", ".txt"}

@@ -12,7 +12,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from arana_skills import fuentes, motor
+from nibblik import fuentes, motor
 
 PEDIDO = """Esta es una sección de una guía para agentes de programación:
 

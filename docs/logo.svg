@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="nibblik">
+  <!-- una hoja mordida con la única sección que hace falta -->
+  <mask id="m"><path fill="#fff" d="M0 0h128v128H0z"/><circle cx="106" cy="12" r="17"/><circle cx="85" cy="7" r="12"/><circle cx="112" cy="35" r="13"/></mask>
+  <g mask="url(#m)">
+    <rect x="16" y="6" width="96" height="116" rx="20" fill="#ff5638"/>
+    <path d="M37 36h26M37 98h40" stroke="#ffb9aa" stroke-width="11" stroke-linecap="round"/>
+    <path d="M42 67h44" stroke="#fff" stroke-width="22" stroke-linecap="round"/>
+  </g>
+</svg>

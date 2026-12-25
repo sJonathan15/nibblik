@@ -1,4 +1,4 @@
-"""Búsqueda por significado, opcional: pip install 'arana-skills[significado]'."""
+"""Búsqueda por significado, opcional: pip install 'nibblik[significado]'."""
 from .fuentes import DATOS
 
 MODELO = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"

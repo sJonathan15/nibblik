@@ -11,9 +11,9 @@ pre{font:inherit;padding:22px 28px;white-space:pre-wrap}
 </style>
 <div class="v"><div class="b"><i style="background:#ff5638"></i><i style="background:#ffc933"></i><i style="background:#18b894"></i></div><pre id="o"></pre></div>
 <script>
-// Salida real de «arana partes», con la ruta de la carpeta personal acortada a ~
-const A='arana partes "modal animation duration" -n 1',B='arana util 3 1';
-const R=['<span class="h">### 1. better-motion · Motion › Duration follows size</span>','<span class="r">~/.claude/skills/better-motion/SKILL.md:32-43</span>','## Duration follows size','','Small elements move fast and large ones take longer:','','| Element | Enter |','| --- | --- |','| Tooltips and other small elements | `150ms` |','| Dropdowns and menus | `250ms` |','<span class="w">| Modals, drawers and panels | `350ms`–`450ms` |</span>','','<span class="f">— 29397 secciones · 67 ms · ~84 tokens en vez de ~3653 · ¿sirvió? arana util 3</span>'];
+// Salida real de «nibblik», con la ruta de la carpeta personal acortada a ~
+const A='nibblik "modal animation duration" -n 1',B='nibblik util 3 1';
+const R=['<span class="h">### 1. better-motion · Motion › Duration follows size</span>','<span class="r">~/.claude/skills/better-motion/SKILL.md:32-43</span>','## Duration follows size','','Small elements move fast and large ones take longer:','','| Element | Enter |','| --- | --- |','| Tooltips and other small elements | `150ms` |','| Dropdowns and menus | `250ms` |','<span class="w">| Modals, drawers and panels | `350ms`–`450ms` |</span>','','<span class="f">— 29397 secciones · 67 ms · ~84 tokens en vez de ~3653 · ¿sirvió? nibblik util 3</span>'];
 const q=n=>Math.max(0,n),f=+new URLSearchParams(location.search).get('f')||0;
 const a=Math.min(A.length,f*2),fin=Math.ceil(A.length/2);let h='<span class="p">$</span> '+A.slice(0,a);
 if(f<=fin+3)h+='<span class="c"></span>';else{h+='\n'+R.join('\n');const g=f-fin-22;if(g>0){const b=Math.min(B.length,g*2);h+='\n\n<span class="p">$</span> '+B.slice(0,b);h+=g>B.length/2+3?'\nAnotado.':'<span class="c"></span>'}}

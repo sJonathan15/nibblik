@@ -3,7 +3,7 @@
 Acierto exacto = entre las 3 secciones devueltas está la misma de donde salió la pregunta. Es una nota exigente: muchas veces otra
 skill responde lo mismo y aquí cuenta como fallo. «Misma skill» = al menos llegó a la skill correcta.
 --agente busca con los términos en inglés que escribiría un agente al leer la pregunta (ver como_agente.py).
---con-skill mira solo dentro de la skill correcta, como cuando el agente ya sabe cuál es (arana partes … -s skill).
+--con-skill mira solo dentro de la skill correcta, como cuando el agente ya sabe cuál es (nibblik … -s skill).
 --traducir añade la traducción de un modelo local (Ollama con qwen3:4b-instruct).
 """
 import json
@@ -12,9 +12,9 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from arana_skills import fuentes, vectores
-from arana_skills.indice import Indice
-from arana_skills.traducir import al_ingles
+from nibblik import fuentes, vectores
+from nibblik.indice import Indice
+from nibblik.traducir import al_ingles
 
 ind = Indice(embed=None if "--sin-significado" in sys.argv else vectores.cargar())
 todas = fuentes.skills()

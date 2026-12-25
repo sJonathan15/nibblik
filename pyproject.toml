@@ -3,7 +3,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "arana-skills"
+name = "nibblik"
 dynamic = ["version"]
 description = "Encuentra la sección exacta dentro de tus skills y notas, sin leerlas enteras. Find the exact section inside your agent skills."
 readme = "README.md"
@@ -17,13 +17,13 @@ significado = ["fastembed>=0.4"]
 documentos = ["markitdown[pdf,docx,pptx,xlsx]"]
 
 [project.scripts]
-arana = "arana_skills.cli:main"
+nibblik = "nibblik.cli:main"
 
 [project.urls]
-Repositorio = "https://github.com/sJonathan15/arana-skills"
+Repositorio = "https://github.com/sJonathan15/nibblik"
 
 [tool.setuptools]
-packages = ["arana_skills"]
+packages = ["nibblik"]
 
 [tool.setuptools.dynamic]
-version = { attr = "arana_skills.__version__" }
+version = { attr = "nibblik.__version__" }

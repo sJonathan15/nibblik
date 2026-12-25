@@ -1,4 +1,4 @@
-"""Palabras clave en inglés para una pregunta en español, con un modelo local de Ollama. Opcional: ARANA_TRADUCTOR=<modelo>."""
+"""Palabras clave en inglés para una pregunta en español, con un modelo local de Ollama. Opcional: NIBBLIK_TRADUCTOR=<modelo>."""
 import json
 import os
 import re
@@ -18,7 +18,7 @@ Keywords:"""
 
 def al_ingles(consulta, modelo=None):
     """La traducción, o "" si no hay modelo, la consulta no está en español u Ollama no responde: se busca igual sin ella."""
-    modelo = modelo or os.environ.get("ARANA_TRADUCTOR")
+    modelo = modelo or os.environ.get("NIBBLIK_TRADUCTOR")
     if not modelo or not ESPANOL.search(consulta):
         return ""
     cuerpo = {"model": modelo, "prompt": PEDIDO.format(consulta[:500]), "stream": False, "think": False, "keep_alive": "2m",

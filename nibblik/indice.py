@@ -20,7 +20,7 @@ COLUMNAS = "fuente, titulo, texto, ruta, leida, ini, fin, rowid"
 
 class Indice:
     def __init__(self, ruta=None, embed=None):
-        self.ruta, self.embed, self._matriz = ruta or DATOS / "arana.db", embed, None
+        self.ruta, self.embed, self._matriz = ruta or DATOS / "nibblik.db", embed, None
         self.ruta.parent.mkdir(parents=True, exist_ok=True)
         with closing(self._abrir()) as c, c:
             for intento in range(100):                     # este cambio no respeta el timeout si otro proceso crea el índice a la vez
@@ -134,7 +134,7 @@ class Indice:
         if self._matriz is None:
             with closing(self._abrir()) as c:
                 filas = c.execute("select t.rowid, v.v from trozos t join vectores v on v.clave = t.vector").fetchall()
-            if not filas:                                  # instalado, pero todavía sin «arana indexar»
+            if not filas:                                  # instalado, pero todavía sin «nibblik indexar»
                 return []
             self._matriz = (np.array([r for r, _ in filas], dtype=np.int64),
                             np.frombuffer(b"".join(v for _, v in filas), dtype=np.float32).reshape(len(filas), -1))
