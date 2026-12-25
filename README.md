@@ -46,14 +46,15 @@ cp -r arana-skills/habilidad/buscar-en-skills ~/.claude/skills/     # en Codex: 
 
 ## Usar
 
-```bash
-arana partes "modal animation duration"              # busca en todas tus skills
-arana partes "tracked changes" -s docx               # solo dentro de una (o varias, con comas)
-arana partes "cambiar el cartucho" --en ~/manuales   # en tus notas y documentos
-arana util 12 1                                      # de la búsqueda 12, sirvió la sección 1
-arana aprendido                                      # lo que más ha servido, para tus propias notas
-arana sin-uso                                        # skills que Claude Code no ha cargado en 45 días
-```
+| Orden | Qué hace |
+| --- | --- |
+| `arana partes "modal animation duration"` | busca en todas tus skills |
+| `arana partes "tracked changes" -s docx` | busca solo dentro de una, o de varias separadas por comas |
+| `arana partes "cambiar el cartucho" --en ~/manuales` | busca en tus notas y documentos |
+| `arana util 12 1` | en la búsqueda 12 sirvió la sección 1 |
+| `arana no 12` | la búsqueda 12 no sirvió |
+| `arana aprendido` | lista lo que más ha servido |
+| `arana sin-uso` | lista las skills que Claude Code no ha cargado en 45 días |
 
 Pregunta por una cosa concreta («duración de un modal»), no por un tema («animación»). Puedes escribir en español, pero casi todas
 las skills están en inglés: **con palabras clave en inglés acierta más**, y a un agente traducirlas no le cuesta nada.
