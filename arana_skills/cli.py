@@ -6,6 +6,7 @@ from pathlib import Path
 
 from . import __version__, fuentes, motor, uso, vectores
 from .indice import Indice
+from .traducir import al_ingles
 
 
 def opciones():
@@ -66,7 +67,7 @@ def main(argv=None):
         faltan = ind.sin_vector() if ind.embed else 0
         if 0 < faltan <= 64:                               # unas pocas secciones cambiadas se calculan al momento
             faltan -= ind.vectorizar()
-        res = ind.buscar(consulta, [ambito], solo, o.n)
+        res = ind.buscar(consulta, [ambito], solo, o.n, "" if o.en else al_ingles(consulta))
         numero = ind.anotar(consulta, res["partes"])
         print(json.dumps({**res, "busqueda": numero}, ensure_ascii=False, indent=1) if o.json else motor.pintar(res, numero))
         if faltan:

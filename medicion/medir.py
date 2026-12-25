@@ -1,9 +1,10 @@
-"""Pasa el examen (ver generar.py) sobre tus skills: python medicion/medir.py [--sin-significado] [--agente] [--con-skill] [-v]
+"""Pasa el examen (ver generar.py) sobre tus skills: python medicion/medir.py [--sin-significado] [--agente] [--con-skill] [--traducir] [-v]
 
 Acierto exacto = entre las 3 secciones devueltas está la misma de donde salió la pregunta. Es una nota exigente: muchas veces otra
 skill responde lo mismo y aquí cuenta como fallo. «Misma skill» = al menos llegó a la skill correcta.
 --agente busca con los términos en inglés que escribiría un agente al leer la pregunta (ver como_agente.py).
 --con-skill mira solo dentro de la skill correcta, como cuando el agente ya sabe cuál es (arana partes … -s skill).
+--traducir añade la traducción de un modelo local (Ollama con qwen3:4b-instruct).
 """
 import json
 import statistics
@@ -13,6 +14,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from arana_skills import fuentes, vectores
 from arana_skills.indice import Indice
+from arana_skills.traducir import al_ingles
 
 ind = Indice(embed=None if "--sin-significado" in sys.argv else vectores.cargar())
 todas = fuentes.skills()
@@ -22,7 +24,8 @@ agente = "--agente" in sys.argv
 exacto = skill = dado = entero = 0
 ms = []
 for c in examen:
-    r = ind.buscar(c["agente"] if agente else c["consulta"], ["skills:"], [c["fuente"]] if "--con-skill" in sys.argv else [])
+    r = ind.buscar(c["agente"] if agente else c["consulta"], ["skills:"], [c["fuente"]] if "--con-skill" in sys.argv else [],
+                     traducida=al_ingles(c["consulta"], "qwen3:4b-instruct") if "--traducir" in sys.argv else "")
     corta = c["fuente"].split(":")[-1]                       # la misma skill instalada suelta y como plugin
     mismas = [p for p in r["partes"] if p["fuente"].split(":")[-1] == corta]
     ok = any(p["titulo"] == c["titulo"] for p in mismas)

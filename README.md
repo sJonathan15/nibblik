@@ -37,6 +37,13 @@ pipx install "arana-skills[significado] @ git+https://github.com/sJonathan15/ara
 arana indexar    # una sola vez; con cientos de skills puede tardar varios minutos
 ```
 
+Si preguntas en español y tienes [Ollama](https://ollama.com), un modelo local puede traducir la pregunta antes de buscar:
+
+```bash
+ollama pull qwen3:4b-instruct
+export ARANA_TRADUCTOR=qwen3:4b-instruct    # sin esta variable, o con Ollama apagado, busca como siempre
+```
+
 Para que tu agente la use por su cuenta, copia la skill incluida:
 
 ```bash
@@ -74,11 +81,13 @@ de otra skill. Si el texto «responde la pregunta» lo juzgó otro modelo, no un
 | --- | --- | --- |
 | Palabras clave en inglés, sin significado (sin dependencias) | 39/74 | 49/74 |
 | Palabras clave en inglés, con significado | 34/74 | 47/74 |
+| Pregunta en español, con significado y traducción local | 30/74 | 42/74 |
 | Pregunta en español, con significado | 24/74 | 36/74 |
+| Pregunta en español, solo con traducción local | 24/74 | 37/74 |
 | Pregunta en español, sin significado | 10/74 | 23/74 |
 
-En resumen: si sabes la skill, dila con `-s`; si no, busca en inglés. El significado marca la diferencia cuando preguntas en
-español; en inglés no aporta de forma clara. Puedes repetir la medición con tus propias skills: [`medicion/`](medicion).
+En resumen: si sabes la skill, dila con `-s`; si no, busca en inglés. El significado y la traducción ayudan cuando
+preguntas en español; en inglés el significado no aporta de forma clara. Puedes repetir la medición con tus propias skills: [`medicion/`](medicion).
 
 ## Límites
 

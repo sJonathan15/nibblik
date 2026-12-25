@@ -29,6 +29,13 @@ pipx install "arana-skills[significado] @ git+https://github.com/sJonathan15/ara
 arana indexar    # once; with hundreds of skills it can take several minutes
 ```
 
+If you ask in Spanish and have [Ollama](https://ollama.com), a local model can translate the question before searching:
+
+```bash
+ollama pull qwen3:4b-instruct
+export ARANA_TRADUCTOR=qwen3:4b-instruct    # without it, or with Ollama off, search works as usual
+```
+
 To let your agent use it on its own, copy the bundled skill:
 
 ```bash
@@ -65,11 +72,13 @@ the source section itself among the three returned, so an equally good answer fr
 | --- | --- | --- |
 | English keywords, no meaning search (zero dependencies) | 39/74 | 49/74 |
 | English keywords, with meaning search | 34/74 | 47/74 |
+| Spanish question, meaning search and local translation | 30/74 | 42/74 |
 | Spanish question, with meaning search | 24/74 | 36/74 |
+| Spanish question, local translation only | 24/74 | 37/74 |
 | Spanish question, no meaning search | 10/74 | 23/74 |
 
-In short: if you know the skill, pass it with `-s`; if not, search in English. Meaning search makes the difference for Spanish
-questions and shows no clear gain in English. You can rerun this on your own skills: [`medicion/`](medicion).
+In short: if you know the skill, pass it with `-s`; if not, search in English. Meaning search and translation help with
+Spanish questions; meaning search shows no clear gain in English. You can rerun this on your own skills: [`medicion/`](medicion).
 
 ## Limits
 

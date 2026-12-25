@@ -23,7 +23,14 @@ class Indice:
         self.ruta, self.embed, self._matriz = ruta or DATOS / "arana.db", embed, None
         self.ruta.parent.mkdir(parents=True, exist_ok=True)
         with closing(self._abrir()) as c, c:
-            c.execute("pragma journal_mode=wal")
+            for intento in range(100):                     # este cambio no respeta el timeout si otro proceso crea el índice a la vez
+                try:
+                    c.execute("pragma journal_mode=wal")
+                    break
+                except sqlite3.OperationalError:
+                    if intento == 99:
+                        raise
+                    time.sleep(0.05)
             c.executescript("""
                 create virtual table if not exists trozos using fts5(fuente, descripcion, titulo, texto, ruta unindexed,
                     leida unindexed, ini unindexed, fin unindexed, vector unindexed,
@@ -137,10 +144,12 @@ class Indice:
         orden = np.argsort(-cos)[:CANDIDATOS]
         return [int(ids[i]) for i in orden if cos[i] > 0]
 
-    def buscar(self, consulta, ambitos, solo=(), k=3):
-        """Las `k` secciones que mejor responden dentro de `ambitos` (y, si se dice, solo de las fuentes `solo`)."""
+    def buscar(self, consulta, ambitos, solo=(), k=3, traducida=""):
+        """Las `k` secciones que mejor responden dentro de `ambitos` (y, si se dice, solo de las fuentes `solo`).
+        `traducida`: la misma consulta en inglés; se busca con las dos."""
         t0 = time.perf_counter()
         consulta = (consulta or "")[:1500]
+        ambas = f"{consulta} {traducida}".strip()
         with closing(self._abrir()) as c:
             c.row_factory = sqlite3.Row
             sql = f"select desde, hasta from archivos where ambito in ({','.join('?' * len(ambitos))})"
@@ -155,7 +164,7 @@ class Indice:
                 vocab = [r[0] for r in c.execute("select term from palabras where doc > 2")]
                 return difflib.get_close_matches(p, vocab, n=1, cutoff=0.82)
 
-            palabras = motor.terminos(consulta, existe, parecida)
+            palabras = motor.terminos(ambas, existe, parecida)
             nota = {}
             if palabras and permitidos:
                 q = " OR ".join(f'"{p}"' for p in palabras)
@@ -163,7 +172,7 @@ class Indice:
                                                   "order by bm25(trozos, 1, 0.5, 2, 1)", (q,)) if r[0] in permitidos]
                 nota = {i: 1 / (RRF + n) for n, i in enumerate(lexico[:CANDIDATOS])}
                 if self.embed:
-                    for n, i in enumerate(self._cercanos(consulta, permitidos)):
+                    for n, i in enumerate(self._cercanos(ambas, permitidos)):
                         nota[i] = nota.get(i, 0) + 1 / (RRF + n)
             filas = {r["rowid"]: dict(r) for r in c.execute(
                 f"select {COLUMNAS} from trozos where rowid in ({','.join(map(str, nota))})")}

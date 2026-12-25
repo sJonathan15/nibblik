@@ -6,13 +6,14 @@ import tempfile
 import unittest
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing, redirect_stdout
-from io import StringIO
+from io import BytesIO, StringIO
 from pathlib import Path
+from unittest import mock
 
 TMP = Path(tempfile.mkdtemp())
 os.environ["ARANA_DATOS"] = str(TMP / "datos")            # nunca tocar los datos reales de quien prueba
 
-from arana_skills import cli, fuentes, motor, uso, vectores   # noqa: E402
+from arana_skills import cli, fuentes, motor, traducir, uso, vectores   # noqa: E402
 from arana_skills.indice import Indice                    # noqa: E402
 
 DATOS = Path(__file__).parent / "datos"
@@ -140,6 +141,25 @@ class Aprender(Caso):
         for args in ((999, 1), (n, 1, [5])):
             with self.assertRaises(ValueError):
                 self.ind.votar(*args)
+
+
+class Traducir(Caso):
+    def test_busca_con_las_dos(self):
+        self.assertEqual(self.ind.buscar("zzgrano", ["s"])["partes"], [])
+        self.assertEqual(self.ind.buscar("zzgrano", ["s"], traducida="rice")["partes"][0]["titulo"], self.primero("rice")["titulo"])
+
+    def test_solo_llama_al_modelo_si_hace_falta(self):
+        with mock.patch("urllib.request.urlopen", return_value=BytesIO(b'{"response": " cook rice\\nextra"}')) as pide:
+            self.assertEqual(traducir.al_ingles("cook rice time", "m"), "")          # ya está en inglés
+            with mock.patch.dict(os.environ, {"ARANA_TRADUCTOR": ""}):
+                self.assertEqual(traducir.al_ingles("¿cómo cocino arroz?"), "")      # sin modelo elegido
+            pide.assert_not_called()
+            self.assertEqual(traducir.al_ingles("¿cómo cocino arroz?", "m"), "cook rice")
+
+    def test_sin_ollama_no_falla(self):
+        for fallo in (ConnectionRefusedError(), TimeoutError()):
+            with mock.patch("urllib.request.urlopen", side_effect=fallo):
+                self.assertEqual(traducir.al_ingles("¿cómo cocino arroz?", "m"), "")
 
 
 class Significado(Caso):
